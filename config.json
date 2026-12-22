@@ -1,12 +1,12 @@
 {
   "timezone": "Asia/Kolkata",
-  "post_times": ["10:00", "19:00"],
+  "post_times": ["09:00", "19:00"],
   "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
   "late_limit_minutes": 180,
   "approval_wait_minutes": 60,
 
   "language": "Hinglish written in English letters",
-  "handle": "@your_handle",
+  "handle": "@deep.thoughts.with.deepu",
   "hashtags": "#indianmemes #trending #satire",
   "gemini_models": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
   "instagram_token_created": "",
