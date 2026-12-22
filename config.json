@@ -9,7 +9,7 @@
   "handle": "@deep.thoughts.with.deepu",
   "hashtags": "#indianmemes #trending #satire",
   "gemini_models": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
-  "instagram_token_created": "",
+  "instagram_token_created": "2026-12-22",
 
   "feeds": {
     "India": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en",
