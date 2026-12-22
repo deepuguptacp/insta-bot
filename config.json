@@ -1,0 +1,22 @@
+{
+  "timezone": "Asia/Kolkata",
+  "post_times": ["10:00", "19:00"],
+  "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+  "late_limit_minutes": 180,
+  "approval_wait_minutes": 60,
+
+  "language": "Hinglish written in English letters",
+  "handle": "@your_handle",
+  "hashtags": "#indianmemes #trending #satire",
+  "gemini_models": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
+  "instagram_token_created": "",
+
+  "feeds": {
+    "India": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en",
+    "World": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en",
+    "Business": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  "trends_feed": "https://trends.google.com/trending/rss?geo=IN",
+  "min_sources": 2,
+  "blocked_words": ["dead", "dies", "died", "death", "killed", "kills", "murder", "rape", "assault", "suicide", "blast", "terror", "attack", "crash", "stampede", "riot", "communal", "earthquake", "flood", "cyclone", "funeral", "cancer", "hospitalised", "temple", "mosque", "church", "caste"]
+}

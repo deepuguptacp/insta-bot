@@ -1,0 +1,46 @@
+name: Instagram bot
+
+on:
+  schedule:
+    # Wakes up every 30 minutes. The real post times live in config.json.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check = test the setup, draft = make a post now"
+        type: choice
+        options: [check, draft]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: due
+        run: python bot.py due
+        env:
+          ACTION: ${{ inputs.action }}
+      - if: steps.due.outputs.command != ''
+        run: pip install -q -r requirements.txt
+      - if: steps.due.outputs.command != ''
+        run: python bot.py ${{ steps.due.outputs.command }}
+        env:
+          SLOT: ${{ steps.due.outputs.slot }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
