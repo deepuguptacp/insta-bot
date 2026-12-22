@@ -180,12 +180,12 @@ def ask_gemini(prompt):
         for attempt in range(2):
             try:
                 r = http(f"Gemini {model}", "POST",
-                         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                         "https://generativelanguage.googleapis.com/v1beta/interactions",
                          timeout=120, headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
-                         json={"contents": [{"parts": [{"text": prompt}]}],
-                               "generationConfig": {"responseMimeType": "application/json"}})
-                parts = r.json()["candidates"][0]["content"]["parts"]
-                return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                         json={"model": model, "input": prompt})
+                text = "".join(c.get("text", "") for s in r.json()["steps"]
+                               if s.get("type") == "model_output" for c in s.get("content", []))
+                return json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()))
             except (BotError, KeyError, IndexError, ValueError) as e:
                 last = e if isinstance(e, BotError) else BotError(f"Gemini {model}: unreadable answer")
                 print(last)
