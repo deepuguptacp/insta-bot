@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 STATE_FILE = ROOT / "state.json"
-IG = "https://graph.instagram.com/v25.0"
+IG = "https://graph.facebook.com/v25.0"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 MAX_REWRITES = 5
 
@@ -336,7 +336,7 @@ def instagram(method, path, **params):
 
 
 def publish(image_url, caption):
-    user = instagram("GET", "me", fields="user_id,username")["user_id"]
+    user = CONFIG["instagram_user_id"]
     box = instagram("POST", f"{user}/media", image_url=image_url, caption=caption,
                     is_ai_generated="true")["id"]
     for _ in range(30):
@@ -373,7 +373,7 @@ def cmd_check():
         return f"{len(get_stories(load_state()))} usable stories, {len(get_trends())} trends"
 
     def test_instagram():
-        return "@" + instagram("GET", "me", fields="user_id,username")["username"]
+        return "@" + instagram("GET", CONFIG["instagram_user_id"], fields="username")["username"]
 
     def test_telegram():
         notify("Setup check: Telegram works.")

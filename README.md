@@ -20,6 +20,7 @@ News headlines -> jokes (Gemini) -> image card -> your approval on Telegram -> I
 | `min_sources` | How many news outlets must carry a story |
 | `blocked_words` | Stories containing these are ignored |
 | `instagram_token_created` | Date you made the token (YYYY-MM-DD). You are reminded after 50 days |
+| `instagram_user_id` | Your Instagram account ID, shown under the account in the Meta app's Instagram API setup |
 
 The bot wakes every 30 minutes, so a draft arrives up to about 30 minutes after the set time,
 or later when GitHub is busy. Put your own favourite jokes in `examples.txt`, one per line.

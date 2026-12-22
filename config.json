@@ -10,6 +10,7 @@
   "hashtags": "#indianmemes #trending #satire",
   "gemini_models": ["gemini-3.8-flash", "gemini-3.5-flash-lite"],
   "instagram_token_created": "2026-12-22",
+  "instagram_user_id": "17841425766571417",
 
   "feeds": {
     "India": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en",
