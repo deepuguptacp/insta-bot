@@ -2,7 +2,11 @@ name: Instagram bot
 
 on:
   schedule:
-    # Wakes up every 30 minutes. The real post times live in config.json.
+    # GitHub drops many scheduled runs, so wake up just after each post time
+    # (09:10 and 19:10 IST) and keep the 30-minute wake-up as a backup.
+    # The real post times live in config.json.
+    - cron: "40 3 * * *"
+    - cron: "40 13 * * *"
     - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
